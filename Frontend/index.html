@@ -1,0 +1,241 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#254b3a">
+    <meta name="description" content="ECOTRACK - Smart Plastic Waste Management Dashboard">
+
+    <!-- PWA SETTINGS -->
+    <link rel="manifest" href="./manifest.json">
+
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="ECOTRACK">
+
+    <!-- APP ICON -->
+    <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+    <link rel="apple-touch-icon" href="./icons/icon-192.png">
+
+    <title>ECOTRACK | Plastic Waste Management</title>
+
+    <!-- GOOGLE FONTS -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- MAIN CSS -->
+    <link rel="stylesheet" href="./style.css">
+</head>
+
+<body>
+
+<div class="app-wrapper">
+
+    <!-- MOBILE HEADER -->
+    <header class="mobile-header" id="app-header" hidden>
+
+        <a href="#home" class="brand">
+            <span class="brand-icon">♻</span>
+            <span>ECOTRACK<span class="brand-dot">.</span></span>
+        </a>
+
+        <div class="mobile-header-actions">
+
+            <button class="icon-button" onclick="navigateTo('notifications')" aria-label="Notifications">
+                ♧
+            </button>
+
+            <button class="profile-avatar" id="header-avatar" onclick="navigateTo('profile')">
+                U
+            </button>
+
+        </div>
+
+    </header>
+
+    <!-- DESKTOP SIDEBAR -->
+    <aside class="sidebar">
+
+        <a href="#home" class="sidebar-brand">
+
+            <span class="brand-icon">♻</span>
+
+            <span>
+                <strong>ECOTRACK<span class="brand-dot">.</span></strong>
+                <small>Sustainable Solutions</small>
+            </span>
+
+        </a>
+
+        <div class="sidebar-caption">WORKSPACE</div>
+
+        <nav class="sidebar-menu">
+
+            <button class="sidebar-link nav-item" data-screen="home" onclick="navigateTo('home')">
+                <span>◫</span> Dashboard
+            </button>
+
+            <button class="sidebar-link nav-item" data-screen="report" onclick="navigateTo('report')">
+                <span>＋</span> Report Plastic Waste
+            </button>
+
+            <button class="sidebar-link nav-item" data-screen="reports" onclick="navigateTo('reports')">
+                <span>▤</span> My Activity
+            </button>
+
+            <button class="sidebar-link nav-item" data-screen="analytics" onclick="navigateTo('analytics')">
+                <span>▥</span> Analytics
+            </button>
+
+            <button class="sidebar-link nav-item" data-screen="rewards" onclick="navigateTo('rewards')">
+                <span>✧</span> Eco Rewards
+            </button>
+
+        </nav>
+
+        <div class="sidebar-caption sidebar-caption-lower">ACCOUNT</div>
+
+        <nav class="sidebar-menu">
+
+            <button class="sidebar-link nav-item" data-screen="notifications" onclick="navigateTo('notifications')">
+                <span>♧</span> Notifications
+            </button>
+
+            <button class="sidebar-link nav-item" data-screen="profile" onclick="navigateTo('profile')">
+                <span>◉</span> My Profile
+            </button>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <div class="sidebar-eco-card">
+
+                <span class="eco-card-icon">🌱</span>
+
+                <strong>Make an impact</strong>
+
+                <p>Every small action creates a cleaner tomorrow.</p>
+
+            </div>
+
+            <button class="sidebar-link logout-link" onclick="logout()">
+                <span>↗</span> Sign out
+            </button>
+
+        </div>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <div class="desktop-topbar">
+
+            <div>
+                <p class="topbar-label">SUSTAINABILITY PLATFORM</p>
+                <h2>Plastic Waste Management</h2>
+            </div>
+
+            <div class="topbar-right">
+
+                <button class="icon-button" onclick="navigateTo('notifications')" aria-label="Notifications">
+                    ♧
+                </button>
+
+                <button class="topbar-profile" onclick="navigateTo('profile')">
+
+                    <span class="topbar-avatar" id="desktop-avatar">U</span>
+
+                    <span>
+                        <strong>My Account</strong>
+                        <small>EcoTrack User</small>
+                    </span>
+
+                </button>
+
+            </div>
+
+        </div>
+
+        <!-- APPLICATION SCREEN -->
+        <div id="app-screen" aria-live="polite"></div>
+
+        <!-- FOOTER -->
+        <footer class="app-footer">
+
+            <span>© 2026 ECOTRACK</span>
+
+            <span>Building a cleaner, greener future ♻</span>
+
+        </footer>
+
+    </main>
+
+    <!-- MOBILE BOTTOM NAVIGATION -->
+    <nav class="bottom-nav" id="bottom-nav" hidden>
+
+        <button class="nav-item" data-screen="home" onclick="navigateTo('home')">
+            <span>◫</span>
+            <small>Home</small>
+        </button>
+
+        <button class="nav-item" data-screen="report" onclick="navigateTo('report')">
+            <span>＋</span>
+            <small>Report</small>
+        </button>
+
+        <button class="nav-item" data-screen="reports" onclick="navigateTo('reports')">
+            <span>▤</span>
+            <small>Activity</small>
+        </button>
+
+        <button class="nav-item" data-screen="analytics" onclick="navigateTo('analytics')">
+            <span>▥</span>
+            <small>Insights</small>
+        </button>
+
+        <button class="nav-item" data-screen="profile" onclick="navigateTo('profile')">
+            <span>◉</span>
+            <small>Profile</small>
+        </button>
+
+    </nav>
+
+</div>
+
+<!-- MAIN JAVASCRIPT -->
+<script src="./script.js"></script>
+
+<!-- PWA SERVICE WORKER REGISTRATION -->
+<script>
+if ("serviceWorker" in navigator) {
+
+    window.addEventListener("load", async () => {
+
+        try {
+
+            const registration = await navigator.serviceWorker.register(
+                "./service-worker.js"
+            );
+
+            console.log("ECOTRACK PWA Registered Successfully!");
+
+        } catch (error) {
+
+            console.error("ECOTRACK PWA Registration Failed:", error);
+
+        }
+
+    });
+
+}
+</script>
+
+</body>
+</html>
